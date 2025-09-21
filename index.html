@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cipher Application</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 650px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        .intro-page h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        .intro-page h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #34495e;
+            margin-bottom: 20px;
+        }
+        .intro-page h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #555;
+            margin-top: 30px;
+            margin-bottom: 10px;
+        }
+        .intro-page p {
+            text-align: justify;
+            line-height: 1.7;
+            color: #7f8c8d;
+            margin-top: 10px;
+        }
+        .intro-page .section {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #f9fbfd;
+            border-radius: 10px;
+            border: 1px solid #e1e8ed;
+        }
+        .button {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 40px;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+            letter-spacing: 0.5px;
+        }
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.5);
+            background: linear-gradient(135deg, #2980b9, #3498db);
+        }
+        .intro-page {
+            display: block;
+        }
+        .cipher-page {
+            display: none;
+            text-align: left;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #34495e;
+        }
+        .input-group select, .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #bdc3c7;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            background-color: #fefefe;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .input-group input:focus, .input-group textarea:focus, .input-group select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+        }
+        .input-group textarea {
+            resize: vertical;
+            height: 100px;
+        }
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        .buttons button {
+            width: 50%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .buttons button#encryptBtn {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+        }
+        .buttons button#encryptBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(46, 204, 113, 0.4);
+        }
+        .buttons button#decryptBtn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+        .buttons button#decryptBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(231, 76, 60, 0.4);
+        }
+        #output {
+            margin-top: 25px;
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            word-break: break-all;
+            min-height: 80px;
+            text-align: left;
+            border: 1px dashed #bdc3c7;
+            color: #34495e;
+            font-size: 1rem;
+        }
+        .back-button {
+            margin-top: 25px;
+            background-color: #95a5a6;
+            color: white;
+            width: auto;
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: none;
+        }
+        .back-button:hover {
+            transform: translateY(-2px);
+            background-color: #7f8c8d;
+        }
+        .page-header {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="introPage" class="intro-page">
+        <h1>PRERANA JUHARMAL P.</h1>
+        <h2>TOPIC: CEASER CIPHER AND RAILFENCE ALGORITHM</h2>
+        <h3>What are these ciphers?</h3>
+        <p>
+            A cipher is a secret or disguised way of writing. The Caesar cipher and the Rail Fence cipher are two of the oldest and simplest forms of encryption. They are excellent examples of two fundamental types of ciphers: substitution and transposition.
+        </p>
+
+        <div class="section">
+            <h4>Caesar Cipher</h4>
+            <p>
+                The Caesar cipher is a substitution cipher where each letter in the plaintext is shifted a certain number of places down or up the alphabet. For example, with a key of 3, 'A' becomes 'D' and 'Z' becomes 'C'. It is one of the easiest ciphers to break, as there are only 25 possible keys.
+            </p>
+        </div>
+
+        <div class="section">
+            <h4>Rail Fence Cipher</h4>
+            <p>
+                The Rail Fence cipher is a transposition cipher, meaning it rearranges the letters of a message rather than replacing them. The message is written in a zigzag pattern on a number of imaginary "rails" and then read off row by row. The number of rails is the key, which determines the complexity of the pattern.
+            </p>
+        </div>
+        
+        <button id="goToCipherBtn" class="button">Go to Cipher Tool</button>
+    </div>
+
+    <div id="cipherPage" class="cipher-page">
+        <h1 class="page-header">Cipher Tool</h1>
+        <div class="input-group">
+            <label for="cipherSelect">Select Cipher:</label>
+            <select id="cipherSelect">
+                <option value="caesar">Caesar Cipher</option>
+                <option value="railfence">Rail Fence Cipher</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label for="messageInput">Enter Message:</label>
+            <textarea id="messageInput" placeholder="Type your message here..."></textarea>
+        </div>
+        <div class="input-group">
+            <label for="keyInput">Enter Key:</label>
+            <input type="number" id="keyInput" placeholder="Enter a number for the key" min="1">
+        </div>
+        <div class="buttons">
+            <button id="encryptBtn">Encrypt</button>
+            <button id="decryptBtn">Decrypt</button>
+        </div>
+        <div class="input-group">
+            <label for="output">Result:</label>
+            <div id="output"></div>
+        </div>
+        <button id="goBackBtn" class="button back-button">Go Back</button>
+    </div>
+</div>
+
+<script>
+    // --- Page Switching Logic ---
+    const introPage = document.getElementById('introPage');
+    const cipherPage = document.getElementById('cipherPage');
+    const goToCipherBtn = document.getElementById('goToCipherBtn');
+    const goBackBtn = document.getElementById('goBackBtn');
+
+    goToCipherBtn.addEventListener('click', () => {
+        introPage.style.display = 'none';
+        cipherPage.style.display = 'block';
+    });
+
+    goBackBtn.addEventListener('click', () => {
+        introPage.style.display = 'block';
+        cipherPage.style.display = 'none';
+    });
+
+    // --- Caesar Cipher Logic ---
+    function caesarEncrypt(text, key) {
+        let result = "";
+        for (let i = 0; i < text.length; i++) {
+            let char = text[i];
+            if (char.match(/[a-z]/i)) {
+                let startPoint = char.toLowerCase() === char ? 'a'.charCodeAt(0) : 'A'.charCodeAt(0);
+                result += String.fromCharCode((char.charCodeAt(0) - startPoint + key) % 26 + startPoint);
+            } else {
+                result += char;
+            }
+        }
+        return result;
+    }
+
+    function caesarDecrypt(text, key) {
+        return caesarEncrypt(text, -key);
+    }
+
+    // --- Rail Fence Cipher Logic ---
+    function railfenceEncrypt(text, key) {
+        if (key <= 1) return text;
+        const rail = new Array(key).fill(null).map(() => []);
+        let row = 0;
+        let direction = 1;
+        for (let i = 0; i < text.length; i++) {
+            rail[row].push(text[i]);
+            row += direction;
+            if (row === 0 || row === key - 1) {
+                direction *= -1;
+            }
+        }
+        let result = "";
+        for (let i = 0; i < key; i++) {
+            result += rail[i].join('');
+        }
+        return result;
+    }
+
+    function railfenceDecrypt(cipher, key) {
+        if (key <= 1) return cipher;
+        const rail = new Array(key).fill(null).map(() => new Array(cipher.length).fill(''));
+        let row = 0;
+        let direction = 1;
+        
+        for (let i = 0; i < cipher.length; i++) {
+            rail[row][i] = '*';
+            row += direction;
+            if (row === 0 || row === key - 1) {
+                direction *= -1;
+            }
+        }
+        
+        let index = 0;
+        for (let i = 0; i < key; i++) {
+            for (let j = 0; j < cipher.length; j++) {
+                if (rail[i][j] === '*') {
+                    rail[i][j] = cipher[index++];
+                }
+            }
+        }
+        
+        let result = '';
+        row = 0;
+        direction = 1;
+        for (let i = 0; i < cipher.length; i++) {
+            result += rail[row][i];
+            row += direction;
+            if (row === 0 || row === key - 1) {
+                direction *= -1;
+            }
+        }
+        return result;
+    }
+
+    // --- UI Logic ---
+    const messageInput = document.getElementById('messageInput');
+    const keyInput = document.getElementById('keyInput');
+    const cipherSelect = document.getElementById('cipherSelect');
+    const outputDiv = document.getElementById('output');
+    const encryptBtn = document.getElementById('encryptBtn');
+    const decryptBtn = document.getElementById('decryptBtn');
+
+    function runCipher(action) {
+        const message = messageInput.value;
+        const key = parseInt(keyInput.value);
+        const selectedCipher = cipherSelect.value;
+        let result = "";
+
+        if (isNaN(key) || message.trim() === "") {
+            outputDiv.textContent = "Please enter a valid message and a numerical key.";
+            return;
+        }
+
+        if (selectedCipher === "caesar") {
+            result = (action === 'encrypt') ? caesarEncrypt(message, key) : caesarDecrypt(message, key);
+        } else if (selectedCipher === "railfence") {
+            result = (action === 'encrypt') ? railfenceEncrypt(message, key) : railfenceDecrypt(message, key);
+        }
+
+        outputDiv.textContent = result;
+    }
+
+    encryptBtn.addEventListener('click', () => runCipher('encrypt'));
+    decryptBtn.addEventListener('click', () => runCipher('decrypt'));
+</script>
+
+</body>
+</html>
